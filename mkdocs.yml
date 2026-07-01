@@ -1,0 +1,148 @@
+site_name: "Doing Meta-Analysis: A Verification-First Study Guide — Study Companion"
+site_url: "https://pcpuwu.github.io/meta-analysis-wiki/"
+docs_dir: docs
+use_directory_urls: true
+
+exclude_docs: |
+  **/*.py
+  **/*_REM.md
+
+theme:
+  name: pyodide-mkdocs-theme
+  custom_dir: overrides
+  language: en
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle: { icon: material/weather-night, name: Light mode }
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle: { icon: material/weather-sunny, name: Dark mode }
+  features:
+    - navigation.tracking
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra_css:
+  - extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - pyodide_macros:
+      on_error_fail: true
+      build:
+        ides_id_hash_mode: relative
+      project:
+        id: doing-meta-analysis
+      playground:
+        include: none
+
+markdown_extensions:
+  - md_in_html
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.striphtml:
+      strip_js_on_attributes: false
+      strip_attributes: ""
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - About: about.md
+  - "Chapter 3: Effect Sizes":
+      - "What Is an Effect Size?": chapter-3/what-is-an-effect-size.md
+      - "Single-Group Measures: Means, Proportions, Correlations": chapter-3/single-group-effect-sizes.md
+      - "(Standardized) Mean Differences": chapter-3/mean-differences.md
+      - "Risk Ratios & Odds Ratios": chapter-3/risk-and-odds-ratios.md
+      - "Incidence Rate Ratios": chapter-3/incidence-rate-ratios.md
+      - "Effect Size Correction: Bias, Unreliability, Range Restriction": chapter-3/effect-size-correction.md
+      - "Common Problems: Data Formats & the Unit-of-Analysis Problem": chapter-3/effect-size-data-problems.md
+      - "Test Yourself": chapter-3/test-yourself.md
+  - "Chapter 4: Pooling Effect Sizes":
+      - "The Fixed-Effect (Common-Effect) Model": chapter-4/fixed-effect-model.md
+      - "The Random-Effects Model": chapter-4/random-effects-model.md
+      - "Pooling in R: Pre-Calculated Effects & Mean Differences": chapter-4/pooling-pre-calculated-and-smd.md
+      - "Pooling Binary Outcomes (RR, OR, IRR)": chapter-4/pooling-binary-outcomes.md
+      - "Pooling Correlations, Means & Proportions": chapter-4/pooling-correlations-means-proportions.md
+      - "Test Yourself": chapter-4/test-yourself.md
+  - "Chapter 5: Between-Study Heterogeneity":
+      - "Why Between-Study Heterogeneity Matters": chapter-5/why-heterogeneity-matters.md
+      - "Cochran's Q": chapter-5/cochrans-q.md
+      - "Higgins & Thompson's I² and the H² Statistic": chapter-5/i-squared-and-h.md
+      - "Heterogeneity Variance τ² and Which Measure to Use": chapter-5/tau-squared.md
+      - "Assessing Heterogeneity in R (incl. Prediction Intervals)": chapter-5/assessing-heterogeneity-in-r.md
+      - "Outliers & Influential Cases": chapter-5/outliers-and-influence.md
+      - "GOSH Plot Analysis": chapter-5/gosh-plots.md
+      - "Test Yourself": chapter-5/test-yourself.md
+  - "Chapter 6: Forest Plots":
+      - "What Is a Forest Plot?": chapter-6/what-is-a-forest-plot.md
+      - "Forest Plots in R": chapter-6/forest-plots-in-r.md
+      - "Drapery Plots": chapter-6/drapery-plots.md
+      - "Test Yourself": chapter-6/test-yourself.md
+  - "Chapter 7: Subgroup Analyses":
+      - "The Fixed-Effects (Plural) Model": chapter-7/the-fixed-effects-plural-model.md
+      - "Limitations & Pitfalls of Subgroup Analyses": chapter-7/limitations-of-subgroup-analyses.md
+      - "Subgroup Analysis in R": chapter-7/subgroup-analysis-in-r.md
+      - "Test Yourself": chapter-7/test-yourself.md
+  - "Chapter 8: Meta-Regression":
+      - "The Meta-Regression Model": chapter-8/the-meta-regression-model.md
+      - "Meta-Regression in R": chapter-8/meta-regression-in-r.md
+      - "Multiple Meta-Regression, Interactions & Pitfalls": chapter-8/multiple-meta-regression.md
+      - "Test Yourself": chapter-8/test-yourself.md
+  - "Chapter 9: Publication Bias":
+      - "What Is Publication Bias?": chapter-9/what-is-publication-bias.md
+      - "Funnel Plots & Small-Study Effects": chapter-9/funnel-plots.md
+      - "Egger's Test & Peters' Test": chapter-9/eggers-test.md
+      - "Trim-and-Fill and PET-PEESE": chapter-9/trim-and-fill-pet-peese.md
+      - "P-Curve": chapter-9/p-curve.md
+      - "Selection Models": chapter-9/selection-models.md
+      - "Which Method Should I Use?": chapter-9/which-pub-bias-method.md
+      - "Test Yourself": chapter-9/test-yourself.md
+  - "Chapter 10: \"Multilevel\" Meta-Analysis":
+      - "The Multilevel Nature of Meta-Analysis": chapter-10/the-multilevel-nature.md
+      - "Fitting Three-Level Models in R": chapter-10/three-level-models-in-r.md
+      - "Subgroup Analyses in Three-Level Models": chapter-10/subgroups-in-three-level-models.md
+      - "Test Yourself": chapter-10/test-yourself.md
+  - "Chapter 14: Power Analysis":
+      - "Power in Meta-Analysis: Fixed & Random Effects": chapter-14/power-in-meta-analysis.md
+      - "Power for Subgroup Analyses": chapter-14/power-for-subgroups.md
+      - "Test Yourself": chapter-14/test-yourself.md
+  - "Chapter 15: Risk of Bias Plots":
+      - "Risk-of-Bias Data & Summary Plots": chapter-15/rob-summary-plots.md
+      - "Traffic-Light Plots": chapter-15/traffic-light-plots.md
+      - "Test Yourself": chapter-15/test-yourself.md
+  - "Chapter 17: Effect Size Calculation & Conversion":
+      - "From Means, Regression Coefficients, Correlations, ANOVA & t-Tests": chapter-17/from-means-and-tests.md
+      - "From p-Values and χ² Tests": chapter-17/from-p-values-and-chi-square.md
+      - "Number Needed to Treat & Multi-Arm Studies": chapter-17/nnt-and-multi-arm.md
+      - "Test Yourself": chapter-17/test-yourself.md
+  - "Chapter 12: Network Meta-Analysis":
+      - "What Are Network Meta-Analyses? Direct & Indirect Evidence": chapter-12/what-are-network-meta-analyses.md
+      - "Frequentist Network Meta-Analysis (netmeta)": chapter-12/frequentist-network-meta-analysis.md
+      - "Bayesian Network Meta-Analysis": chapter-12/bayesian-network-meta-analysis.md
+      - "Test Yourself": chapter-12/test-yourself.md
